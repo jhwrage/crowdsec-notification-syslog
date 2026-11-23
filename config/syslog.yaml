@@ -20,15 +20,19 @@ syslog_facility: 16
 syslog_severity: 4
 
 # RFC 5424 header fields.
-syslog_hostname: crowdsec01
+syslog_hostname: crowdsec01.example.com
 syslog_appname: crowdsec
 syslog_msgid: ALERT
 
 # Maximum network operation timeout.
 timeout: 5s
 
-# Rendered by CrowdSec before the notification is passed to the plugin.
+# Render Alert-Object to a notification message.
 # The resulting text is sent as the RFC 5424 MSG field.
 format: |
   CrowdSec notification:
-  {{ . }}
+  {{ range . }}
+   {{ range .Decisions }}
+    {{ .Value }} has performed {{.Scenario}} and has received "{{.Type}}" for {{.Duration}}
+   {{ end }}
+  {{ end }}
