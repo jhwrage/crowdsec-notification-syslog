@@ -1,6 +1,6 @@
 # CrowdSec Syslog Notification Plugin
 
-A standalone CrowdSec notification plugin written in Go. It receives the already-rendered notification text from CrowdSec and forwards it directly to a Syslog receiver.
+A standalone CrowdSec notification plugin written in Go. It receives the alert notification from CrowdSec and forwards it directly to a Syslog receiver.
 
 ## Features
 
