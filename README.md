@@ -137,7 +137,7 @@ For `local0` and `warning`, the resulting PRI is `132`.
 
 The IP address `192.0.2.50` is an example address from a range reserved for documentation. Replace it with the address or hostname of your actual Syslog receiver.
 
-CrowdSec renders the `format` template itself. The plugin receives `notification.Text` and places that text in the RFC 5424 MSG field.
+The plugin receives an ‘alert’ object and renders a text based on the configuration in syslog.yaml, which is inserted into the RFC 5424 “MSG” field.
 
 The plugin does not parse alert JSON or infer ban/unban transitions.
 
